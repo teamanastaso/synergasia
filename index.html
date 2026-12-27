@@ -191,8 +191,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;text-align:center;color
     p.classList.remove('ebx');p.querySelectorAll('.ebt,.was').forEach(function(x){x.remove()});
     var b=p.querySelectorAll('b');if(b[0])b[0].textContent='75 €';if(b[1])b[1].textContent='190 €';
     var n=document.getElementById('ebn');if(n)n.remove()}
-  fetch('https://europe-west1-team-anastaso.cloudfunctions.net/seats').then(function(r){return r.json()}).then(function(d){
-    show('s-coach',d.coach);show('s-app',d.app);if(d.app&&d.app.ebLeft===0)noEb()}).catch(function(){});
+  function load(){try{var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort()},6000);
+    fetch('https://europe-west1-team-anastaso.cloudfunctions.net/seats',ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(d){
+    show('s-coach',d.coach);show('s-app',d.app);if(d.app&&d.app.ebLeft===0)noEb()}).catch(function(){})}catch(e){}}
+  if(document.readyState==='complete')setTimeout(load,300);else window.addEventListener('load',function(){setTimeout(load,300)});
 })();
 </script>
 </body></html>

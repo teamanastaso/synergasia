@@ -168,7 +168,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;text-align:center;color
 <div class="oname">Team Anastaso App</div>
 <p class="ofor">Ιδανικό για όσους θέλουν μια πιο οικονομική και ευέλικτη επιλογή, με όλο το πλάνο τους στο κινητό.</p>
 <ul class="ol"><li>Check-in κάθε 15 μέρες με ανάλυση βίντεο και αλλαγές στο πλάνο</li><li>Feedback με γραπτό ή ηχητικό μήνυμα</li><li>Αλλάζεις μόνος σου γεύματα, από τις επιλογές του πλάνου σου</li><li>Πρόγραμμα με βίντεο τεχνικής και logbook</li><li>Έως 3 επείγοντα μηνύματα τον μήνα</li></ul>
-<div class="pbx ebx" id="app-prices"><div><span class="ebt">Early bird</span><b>65 € <s class="was">75 €</s></b><span class="pu">τον μήνα</span></div><div><span class="ebt">Early bird</span><b>170 € <s class="was">190 €</s></b><span class="pu">για 3 μήνες</span></div></div><p class="ebn" id="ebn">Η έκπτωση ισχύει για τα πρώτα 15 μέλη.<br>Έναρξη εφαρμογής: 12 Ιανουαρίου.</p>
+<div class="pbx ebx" id="app-prices"><div><span class="ebt">Early bird</span><b>65 € <s class="was">75 €</s></b><span class="pu">τον μήνα</span></div><div><span class="ebt">Early bird</span><b>170 € <s class="was">190 €</s></b><span class="pu">για 3 μήνες</span></div></div><p class="ebn" id="ebn">Η έκπτωση ισχύει για τα πρώτα 15 μέλη.<br>Έναρξη εφαρμογής: 10 Ιανουαρίου.</p>
 <div class="seats" id="s-app" hidden><div class="row"><span>Θέσεις</span><b></b></div><div class="bar"><i></i></div></div>
 <a id="app-btn" class="btn" href="https://app.teamanastaso.gr/">Δες την εφαρμογή</a>
 <p class="soon" id="soon" hidden>Σύντομα κοντά σας!</p></div>
@@ -190,10 +190,12 @@ footer{border-top:1px solid var(--line);padding-top:18px;text-align:center;color
   function noEb(){var p=document.getElementById('app-prices');if(!p)return;
     p.classList.remove('ebx');p.querySelectorAll('.ebt,.was').forEach(function(x){x.remove()});
     var b=p.querySelectorAll('b');if(b[0])b[0].textContent='75 €';if(b[1])b[1].textContent='190 €';
-    var n=document.getElementById('ebn');if(n)n.remove()}
+    var n=document.getElementById('ebn');if(n){if(pre)n.innerHTML='Οι θέσεις early bird γέμισαν.<br>Εγγραφές από 10 Ιανουαρίου.';else n.remove()}}
+  var pre=false;
   function load(){try{var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort()},6000);
     fetch('https://europe-west1-team-anastaso.cloudfunctions.net/seats',ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(d){
-    show('s-coach',d.coach);show('s-app',d.app);if(d.app&&d.app.ebLeft===0)noEb()}).catch(function(){})}catch(e){}}
+    show('s-coach',d.coach);show('s-app',d.app);pre=!!(d.app&&d.app.pre);
+    if(d.app&&d.app.ebLeft===0)noEb();else if(d.app&&d.app.ebLeft>0){var n=document.getElementById('ebn');if(n)n.innerHTML='Η έκπτωση ισχύει για τα πρώτα 15 μέλη.<br>'+(d.app.ebLeft===1?'Έμεινε <b>1</b> θέση early bird.':'Έμειναν <b>'+d.app.ebLeft+'</b> θέσεις early bird.')+(pre?'<br>Έναρξη εφαρμογής: 10 Ιανουαρίου.':'')}}).catch(function(){})}catch(e){}}
   if(document.readyState==='complete')setTimeout(load,300);else window.addEventListener('load',function(){setTimeout(load,300)});
 })();
 </script>
